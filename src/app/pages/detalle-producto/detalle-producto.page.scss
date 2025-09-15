@@ -1,0 +1,136 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  
+  ion-spinner {
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  padding: 20px;
+  
+  p {
+    color: var(--ion-color-danger);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+}
+
+.producto-detail-container {
+  padding: 16px;
+}
+
+.producto-detail-card {
+  margin: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.producto-detail-image {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background-color: var(--ion-color-light);
+  padding: 20px;
+}
+
+.producto-detail-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ion-color-dark);
+  margin-bottom: 16px;
+}
+
+.precio-section {
+  margin-bottom: 16px;
+}
+
+.precio-badge {
+  font-size: 24px;
+  font-weight: bold;
+  padding: 12px 16px;
+}
+
+.categoria-section {
+  margin-bottom: 16px;
+}
+
+.categoria-chip {
+  font-size: 14px;
+  text-transform: capitalize;
+  cursor: pointer;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.rating-section {
+  margin-bottom: 24px;
+}
+
+.rating-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stars {
+  font-size: 20px;
+  color: #ffc107;
+}
+
+.rating-text {
+  font-size: 16px;
+  color: var(--ion-color-medium);
+}
+
+.descripcion-section {
+  margin-bottom: 24px;
+  
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin-bottom: 12px;
+  }
+}
+
+.descripcion-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ion-color-dark);
+  margin: 0;
+}
+
+.actions-section {
+  margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .producto-detail-image {
+    height: 250px;
+  }
+  
+  .producto-detail-title {
+    font-size: 18px;
+  }
+  
+  .precio-badge {
+    font-size: 20px;
+  }
+}

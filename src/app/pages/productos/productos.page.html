@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      {{ categoria ? formatCategoriaName(categoria) : 'Todos los Productos' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">
+        {{ categoria ? formatCategoriaName(categoria) : 'Todos los Productos' }}
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando productos...</p>
+  </div>
+
+  <div *ngIf="error" class="error-container">
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="loadProductos()">
+      Reintentar
+    </ion-button>
+  </div>
+
+  <ion-grid *ngIf="!loading && !error && productos.length > 0">
+    <ion-row>
+      <ion-col 
+        size="12" 
+        size-md="6" 
+        size-lg="4" 
+        *ngFor="let producto of productos">
+        <ion-card 
+          button 
+          (click)="onProductoClick(producto)"
+          class="producto-card">
+          <ion-img 
+            [src]="producto.image" 
+            [alt]="producto.title"
+            class="producto-image">
+          </ion-img>
+          
+          <ion-card-header>
+            <ion-card-title class="producto-title">
+              {{ producto.title }}
+            </ion-card-title>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <div class="producto-info">
+              <ion-badge color="success" class="precio-badge">
+                {{ formatPrice(producto.price) }}
+              </ion-badge>
+              
+              <ion-chip 
+                color="primary" 
+                class="categoria-chip">
+                {{ formatCategoriaName(producto.category) }}
+              </ion-chip>
+            </div>
+            
+            <div class="rating-info">
+              <span class="rating">
+                ⭐ {{ producto.rating.rate }} ({{ producto.rating.count }})
+              </span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div *ngIf="!loading && !error && productos.length === 0" class="empty-container">
+    <p>No se encontraron productos en esta categoría</p>
+  </div>
+</ion-content>

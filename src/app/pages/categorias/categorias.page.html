@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Categorías de Productos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Categorías de Productos</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando categorías...</p>
+  </div>
+
+  <div *ngIf="error" class="error-container">
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="loadCategorias()">
+      Reintentar
+    </ion-button>
+  </div>
+
+  <ion-list *ngIf="!loading && !error && categorias.length > 0">
+    <ion-item 
+      *ngFor="let categoria of categorias" 
+      button 
+      (click)="onCategoriaClick(categoria)"
+      class="categoria-item">
+      <ion-label>
+        <h2>{{ formatCategoriaName(categoria) }}</h2>
+        <p>Ver productos de esta categoría</p>
+      </ion-label>
+      <ion-chip slot="end" color="primary">
+        {{ categoria }}
+      </ion-chip>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="!loading && !error && categorias.length === 0" class="empty-container">
+    <p>No se encontraron categorías</p>
+  </div>
+</ion-content>
